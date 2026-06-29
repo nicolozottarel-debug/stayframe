@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stayframe — Video professionali per i tuoi annunci Airbnb</title>
+    <meta name="description" content="Trasformiamo le foto del tuo immobile in video professionali che aumentano le prenotazioni Airbnb fino al 40%.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;1,14..32,300&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --gold: #C9A96E;
+            --gold-hover: #B8935A;
+            --gold-light: #E8D5B0;
+            --dark: #111111;
+            --dark2: #1A1A1A;
+            --mid: #555555;
+            --light: #999999;
+            --bg: #FFFFFF;
+            --bg2: #F7F6F3;
+            --border: #E8E8E8;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            color: var(--dark);
+            background: var(--bg);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── NAVBAR ── */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 999;
+            padding: 24px 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background 0.4s ease, padding 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 16px 64px;
+            box-shadow: 0 1px 0 var(--border);
+        }
+
+        .nav-logo {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.8px;
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        nav.scrolled .nav-logo { color: var(--dark); }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            color: rgba(255,255,255,0.85);
+            transition: color 0.2s;
+        }
+
+        nav.scrolled .nav-links a { color: var(--mid); }
+        .nav-links a:hover { color: white !important; }
+        nav.scrolled .nav-links a:hover { color: var(--dark) !important; }
+
+        .nav-cta {
+            background: var(--gold) !important;
+            color: white !important;
+            padding: 10px 22px !important;
+            border-radius: 7px !important;
+            font-weight: 600 !important;
+            font-size: 14px !important;
+            transition: background 0.2s, transform 0.2s !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--gold-hover) !important;
+            transform: translateY(-1px) !important;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            height: 100vh;
+            min-height: 720px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-bg-img {
+            position: absolute;
+            inset: 0;
+            background-image: url('assets/hero.png');
+            background-size: cover;
+            background-position: center;
+            animation: bgZoom 12s ease-in-out infinite alternate;
+        }
+
+        #heroVideo {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        @keyframes bgZoom {
+            from { transform: scale(1); }
+            to   { transform: scale(1.06); }
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(160deg, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0.55) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 820px;
+            padding: 0 24px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(201,169,110,0.18);
+            border: 1px solid rgba(201,169,110,0.5);
+            color: var(--gold-light);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            padding: 9px 22px;
+            border-radius: 100px;
+            margin-bottom: 32px;
+        }
+
+        .hero h1 {
+            font-size: clamp(44px, 7vw, 84px);
+            font-weight: 800;
+            color: white;
+            line-height: 1.04;
+            letter-spacing: -3px;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 em {
+            font-style: normal;
+            color: var(--gold);
+        }
+
+        .hero-sub {
+            font-size: clamp(16px, 2vw, 20px);
+            color: rgba(255,255,255,0.75);
+            line-height: 1.65;
+            max-width: 540px;
+            margin: 0 auto 44px;
+            font-weight: 300;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            font-family: inherit;
+            font-weight: 600;
+            border-radius: 9px;
+            transition: all 0.25s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: white;
+            padding: 17px 38px;
+            font-size: 16px;
+            letter-spacing: -0.2px;
+        }
+
+        .btn-primary:hover {
+            background: var(--gold-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 42px rgba(201,169,110,0.38);
+        }
+
+        .btn-outline {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(8px);
+            color: white;
+            padding: 17px 38px;
+            font-size: 16px;
+            border: 1px solid rgba(255,255,255,0.28);
+        }
+
+        .btn-outline:hover { background: rgba(255,255,255,0.18); }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 44px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hero-scroll span {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.45);
+        }
+
+        .scroll-bar {
+            width: 1px;
+            height: 48px;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.5) 0%, transparent 100%);
+            animation: scrollAnim 1.8s ease-in-out infinite;
+        }
+
+        @keyframes scrollAnim {
+            0%   { opacity: 1; transform: scaleY(1) translateY(0); }
+            100% { opacity: 0; transform: scaleY(0.4) translateY(12px); }
+        }
+
+        /* ── STATS BAR ── */
+        .stats-bar {
+            background: var(--dark);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .stat-item {
+            padding: 52px 40px;
+            text-align: center;
+            border-right: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .stat-item:last-child { border-right: none; }
+
+        .stat-number {
+            font-size: 52px;
+            font-weight: 800;
+            letter-spacing: -2.5px;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: rgba(255,255,255,0.42);
+            line-height: 1.5;
+            font-weight: 400;
+        }
+
+        /* ── SECTIONS ── */
+        section { padding: 110px 64px; }
+
+        .tag {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 16px;
+        }
+
+        h2 {
+            font-size: clamp(34px, 4.5vw, 58px);
+            font-weight: 800;
+            letter-spacing: -2px;
+            line-height: 1.08;
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            font-size: 17px;
+            color: var(--mid);
+            line-height: 1.75;
+            max-width: 500px;
+        }
+
+        /* ── HOW IT WORKS ── */
+        #how { background: var(--bg2); }
+
+        .how-header {
+            text-align: center;
+            margin-bottom: 88px;
+        }
+
+        .how-header .subtitle { margin: 0 auto; }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0;
+            max-width: 1080px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .steps::after {
+            content: '';
+            position: absolute;
+            top: 52px;
+            left: calc(50% / 3 + 52px);
+            right: calc(50% / 3 + 52px);
+            height: 1px;
+            background: linear-gradient(to right, var(--gold), var(--gold));
+            opacity: 0.25;
+        }
+
+        .step {
+            text-align: center;
+            padding: 0 36px;
+            position: relative;
+        }
+
+        .step-icon {
+            width: 104px;
+            height: 104px;
+            border-radius: 50%;
+            background: white;
+            border: 1.5px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--gold);
+            margin: 0 auto 32px;
+            position: relative;
+            z-index: 1;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .step h3 {
+            font-size: 21px;
+            font-weight: 700;
+            letter-spacing: -0.6px;
+            margin-bottom: 14px;
+        }
+
+        .step p {
+            font-size: 15px;
+            color: var(--mid);
+            line-height: 1.75;
+        }
+
+        /* ── PORTFOLIO ── */
+        #portfolio { padding-bottom: 80px; }
+
+        .portfolio-header {
+            margin-bottom: 56px;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: auto auto;
+            gap: 18px;
+        }
+
+        .portfolio-card {
+            border-radius: 14px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            background: var(--dark);
+            aspect-ratio: 4/3;
+        }
+
+        .portfolio-card.card-video {
+            grid-column: span 2;
+            aspect-ratio: 16/9;
+        }
+
+        .portfolio-card.card-wide {
+            grid-column: span 2;
+            aspect-ratio: 16/9;
+        }
+
+        .portfolio-card img,
+        .portfolio-card video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
+        }
+
+        .portfolio-card:hover img,
+        .portfolio-card:hover video { transform: scale(1.04); }
+
+        .portfolio-info {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 100%);
+            padding: 48px 24px 24px;
+            transform: translateY(6px);
+            opacity: 0;
+            transition: all 0.35s ease;
+        }
+
+        .portfolio-card:hover .portfolio-info { opacity: 1; transform: translateY(0); }
+
+        .portfolio-info h4 {
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .portfolio-info span {
+            color: var(--gold-light);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .video-badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: rgba(0,0,0,0.55);
+            backdrop-filter: blur(6px);
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 100px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            z-index: 2;
+        }
+
+        .video-badge::before {
+            content: '▶';
+            font-size: 9px;
+            color: var(--gold);
+        }
+
+        /* ── WHY / RESULTS ── */
+        #why { background: var(--bg2); }
+
+        .why-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 88px;
+            align-items: center;
+            max-width: 1160px;
+            margin: 0 auto;
+        }
+
+        .why-img {
+            border-radius: 18px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+        }
+
+        .why-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .why-features {
+            margin-top: 44px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .feature-row {
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .feature-row h4 {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            margin-bottom: 5px;
+        }
+
+        .feature-row p {
+            font-size: 14px;
+            color: var(--mid);
+            line-height: 1.65;
+        }
+
+        /* ── PRICING ── */
+        #pricing { text-align: center; }
+
+        .pricing-header { margin-bottom: 64px; }
+        .pricing-header .subtitle { margin: 0 auto; }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            max-width: 1060px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            border: 1.5px solid var(--border);
+            border-radius: 18px;
+            padding: 44px 38px;
+            text-align: left;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            background: white;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 28px 64px rgba(0,0,0,0.07);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--gold);
+            background: var(--dark2);
+        }
+
+        .featured-tag {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gold);
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 6px 20px;
+            border-radius: 100px;
+            white-space: nowrap;
+        }
+
+        .plan-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 14px;
+        }
+
+        .plan-price {
+            font-size: 58px;
+            font-weight: 800;
+            letter-spacing: -3px;
+            line-height: 1;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .pricing-card.featured .plan-price { color: white; }
+
+        .plan-cycle {
+            font-size: 14px;
+            color: var(--light);
+            margin-bottom: 30px;
+        }
+
+        .pricing-card.featured .plan-cycle { color: rgba(255,255,255,0.4); }
+
+        .plan-sep {
+            height: 1px;
+            background: var(--border);
+            margin-bottom: 30px;
+        }
+
+        .pricing-card.featured .plan-sep { background: rgba(255,255,255,0.1); }
+
+        .plan-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+            margin-bottom: 38px;
+        }
+
+        .plan-list li {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--mid);
+        }
+
+        .pricing-card.featured .plan-list li { color: rgba(255,255,255,0.75); }
+
+        .plan-list li::before {
+            content: '✓';
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 14px;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .plan-btn {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            transition: all 0.25s;
+        }
+
+        .plan-btn-border {
+            border: 1.5px solid var(--border);
+            color: var(--dark);
+            background: transparent;
+        }
+
+        .plan-btn-border:hover { border-color: var(--gold); color: var(--gold); }
+
+        .plan-btn-gold {
+            background: var(--gold);
+            color: white;
+        }
+
+        .plan-btn-gold:hover {
+            background: var(--gold-hover);
+            box-shadow: 0 10px 28px rgba(201,169,110,0.35);
+        }
+
+        /* ── CONTACT ── */
+        #contact {
+            background: var(--dark);
+            text-align: center;
+        }
+
+        #contact h2 { color: white; }
+        #contact .subtitle { color: rgba(255,255,255,0.52); margin: 0 auto 52px; }
+
+        .contact-form {
+            max-width: 560px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px 18px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 9px;
+            color: white;
+            font-size: 15px;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.25s, background 0.25s;
+        }
+
+        .form-input::placeholder { color: rgba(255,255,255,0.28); }
+
+        .form-input:focus {
+            border-color: var(--gold);
+            background: rgba(255,255,255,0.09);
+        }
+
+        textarea.form-input {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .btn-send {
+            background: var(--gold);
+            color: white;
+            padding: 17px;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            transition: all 0.25s;
+        }
+
+        .btn-send:hover {
+            background: var(--gold-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 36px rgba(201,169,110,0.32);
+        }
+
+        .contact-alt {
+            margin-top: 36px;
+            font-size: 15px;
+            color: rgba(255,255,255,0.38);
+        }
+
+        .contact-alt a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-alt a:hover { text-decoration: underline; }
+
+        /* ── FOOTER ── */
+        footer {
+            background: #0A0A0A;
+            padding: 40px 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .footer-logo {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.8px;
+            color: white;
+        }
+
+        .footer-copy {
+            font-size: 13px;
+            color: rgba(255,255,255,0.25);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .footer-links a {
+            font-size: 13px;
+            color: rgba(255,255,255,0.35);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover { color: rgba(255,255,255,0.7); }
+
+        /* ── FADE-UP ANIMATION ── */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.75s cubic-bezier(0.22,1,0.36,1), transform 0.75s cubic-bezier(0.22,1,0.36,1);
+        }
+
+        .fade-up.in { opacity: 1; transform: translateY(0); }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 1024px) {
+            nav, nav.scrolled { padding: 18px 32px; }
+            section { padding: 88px 32px; }
+            .stats-bar { grid-template-columns: repeat(2, 1fr); }
+            .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.06); }
+            .stat-item:nth-child(1), .stat-item:nth-child(2) { border-right: 1px solid rgba(255,255,255,0.06); }
+            .steps { grid-template-columns: 1fr; gap: 48px; }
+            .steps::after { display: none; }
+            .portfolio-grid { grid-template-columns: 1fr 1fr; }
+            .portfolio-card.card-video,
+            .portfolio-card.card-wide { grid-column: span 2; }
+            .why-inner { grid-template-columns: 1fr; gap: 48px; }
+            .pricing-grid { grid-template-columns: 1fr; max-width: 420px; }
+            footer { flex-wrap: wrap; gap: 20px; padding: 36px 32px; }
+        }
+
+        @media (max-width: 680px) {
+            .nav-links { display: none; }
+            .hero h1 { letter-spacing: -2px; }
+            section { padding: 72px 20px; }
+            .stats-bar { grid-template-columns: repeat(2, 1fr); }
+            .portfolio-grid { grid-template-columns: 1fr; }
+            .portfolio-card.card-video,
+            .portfolio-card.card-wide { grid-column: span 1; aspect-ratio: 16/9; }
+            .form-row { grid-template-columns: 1fr; }
+            footer { flex-direction: column; align-items: flex-start; padding: 32px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav id="nav">
+        <a href="#" class="nav-logo">Stayframe</a>
+        <ul class="nav-links">
+            <li><a href="#how">Come funziona</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#pricing">Prezzi</a></li>
+            <li><a href="#contact" class="nav-cta">Inizia ora →</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <div class="hero" id="home">
+        <div class="hero-bg-img"></div>
+        <video
+            id="heroVideo"
+            autoplay muted loop playsinline
+            poster="assets/hero.png"
+            src="assets/hero-video.mp4"
+            style="display:block"
+        ></video>
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <div class="hero-badge">✦ Video per affitti brevi &amp; Airbnb</div>
+            <h1>Le tue foto diventano<br><em>video che vendono</em></h1>
+            <p class="hero-sub">Trasformiamo le foto del tuo immobile in video cinematografici che aumentano le prenotazioni fino al 40%.</p>
+            <div class="hero-actions">
+                <a href="#contact" class="btn btn-primary">Richiedi un preventivo</a>
+                <a href="#portfolio" class="btn btn-outline">Vedi il portfolio</a>
+            </div>
+        </div>
+
+        <div class="hero-scroll">
+            <span>Scopri</span>
+            <div class="scroll-bar"></div>
+        </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-bar">
+        <div class="stat-item fade-up">
+            <div class="stat-number">+40%</div>
+            <div class="stat-label">Tasso di conversione<br>medio in più</div>
+        </div>
+        <div class="stat-item fade-up">
+            <div class="stat-number">200+</div>
+            <div class="stat-label">Proprietà filmate<br>in tutta Italia</div>
+        </div>
+        <div class="stat-item fade-up">
+            <div class="stat-number">48h</div>
+            <div class="stat-label">Consegna<br>garantita</div>
+        </div>
+        <div class="stat-item fade-up">
+            <div class="stat-number">4.9★</div>
+            <div class="stat-label">Valutazione media<br>dei clienti</div>
+        </div>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <section id="how">
+        <div class="how-header fade-up">
+            <div class="tag">Il processo</div>
+            <h2>Semplice. Veloce. Efficace.</h2>
+            <p class="subtitle">In tre passaggi trasformiamo le tue foto in video professionali che catturano l'attenzione e aumentano le prenotazioni.</p>
+        </div>
+        <div class="steps">
+            <div class="step fade-up">
+                <div class="step-icon">1</div>
+                <h3>Invii le foto</h3>
+                <p>Carica le foto del tuo immobile via WhatsApp o email. Non servono foto professionali — usiamo quello che hai già.</p>
+            </div>
+            <div class="step fade-up">
+                <div class="step-icon">2</div>
+                <h3>Creiamo il video</h3>
+                <p>Il nostro team utilizza tecnologia AI avanzata per creare un video cinematografico e professionale del tuo immobile in 48 ore.</p>
+            </div>
+            <div class="step fade-up">
+                <div class="step-icon">3</div>
+                <h3>Più prenotazioni</h3>
+                <p>Pubblichi il video su Airbnb, Booking o qualsiasi piattaforma e vedi aumentare le visualizzazioni e le richieste di prenotazione.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio">
+        <div class="portfolio-header fade-up">
+            <div class="tag">Portfolio</div>
+            <h2>Lavori recenti</h2>
+            <p class="subtitle">Ogni video è curato nei minimi dettagli per valorizzare al massimo la tua proprietà e distinguerti dalla concorrenza.</p>
+        </div>
+        <div class="portfolio-grid">
+
+            <!-- VIDEO — grande, 2 colonne -->
+            <div class="portfolio-card card-video fade-up">
+                <video
+                    autoplay muted loop playsinline
+                    poster="assets/hero.png"
+                    src="assets/hero-video.mp4"
+                ></video>
+                <div class="video-badge">Video</div>
+                <div class="portfolio-info">
+                    <h4>Appartamento — Milano</h4>
+                    <span>+52% prenotazioni in 30 giorni</span>
+                </div>
+            </div>
+
+            <!-- IMMAGINE 1 — piccola, 1 colonna -->
+            <div class="portfolio-card fade-up">
+                <img
+                    src="assets/hero.png"
+                    alt="Appartamento di lusso Milano"
+                    loading="lazy"
+                >
+                <div class="portfolio-info">
+                    <h4>Appartamento — Milano</h4>
+                    <span>Foto originale</span>
+                </div>
+            </div>
+
+            <!-- IMMAGINE 2 — piccola, 1 colonna -->
+            <div class="portfolio-card fade-up">
+                <img
+                    src="assets/villa.png"
+                    alt="Villa con piscina Toscana"
+                    loading="lazy"
+                >
+                <div class="portfolio-info">
+                    <h4>Villa con piscina — Toscana</h4>
+                    <span>+45% prenotazioni in 30 giorni</span>
+                </div>
+            </div>
+
+            <!-- IMMAGINE 3 — larga, 2 colonne -->
+            <div class="portfolio-card card-wide fade-up">
+                <img
+                    src="assets/bedroom.png"
+                    alt="Camera moderna B&B Roma"
+                    loading="lazy"
+                >
+                <div class="portfolio-info">
+                    <h4>B&amp;B moderno — Roma</h4>
+                    <span>+38% prenotazioni in 30 giorni</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- WHY IT WORKS -->
+    <section id="why">
+        <div class="why-inner">
+            <div class="why-img fade-up">
+                <img
+                    src="assets/villa.png"
+                    alt="Risultati Stayframe"
+                    loading="lazy"
+                >
+            </div>
+            <div class="fade-up">
+                <div class="tag">Perché funziona</div>
+                <h2>I video convertono meglio delle foto</h2>
+                <p class="subtitle">Gli annunci con video ricevono fino al 40% di click in più e vengono prenotati più velocemente.</p>
+                <div class="why-features">
+                    <div class="feature-row">
+                        <div class="feature-icon">🎬</div>
+                        <div>
+                            <h4>Video AI cinematografici</h4>
+                            <p>Utilizziamo l'intelligenza artificiale più avanzata per creare video di livello professionale dalle tue foto esistenti.</p>
+                        </div>
+                    </div>
+                    <div class="feature-row">
+                        <div class="feature-icon">⚡</div>
+                        <div>
+                            <h4>Consegna in 48 ore</h4>
+                            <p>Ricevi il tuo video professionale entro 48 ore dalla ricezione delle foto, pronto per la pubblicazione.</p>
+                        </div>
+                    </div>
+                    <div class="feature-row">
+                        <div class="feature-icon">📈</div>
+                        <div>
+                            <h4>Soddisfazione garantita</h4>
+                            <p>Se non sei soddisfatto del risultato, rifacciamo il video gratuitamente fino a quando non sei felice.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing">
+        <div class="pricing-header fade-up">
+            <div class="tag">Prezzi</div>
+            <h2>Scegli il tuo piano</h2>
+            <p class="subtitle">Prezzi chiari, senza sorprese. Scegli il piano più adatto alle tue esigenze e inizia a prenotare di più.</p>
+        </div>
+        <div class="pricing-grid">
+
+            <div class="pricing-card fade-up">
+                <div class="plan-label">Starter</div>
+                <div class="plan-price">€149</div>
+                <div class="plan-cycle">per video</div>
+                <div class="plan-sep"></div>
+                <ul class="plan-list">
+                    <li>1 video da 30 secondi</li>
+                    <li>Fino a 10 foto</li>
+                    <li>Formato ottimizzato Airbnb</li>
+                    <li>Consegna in 72 ore</li>
+                    <li>1 revisione inclusa</li>
+                </ul>
+                <a href="#contact" class="plan-btn plan-btn-border">Inizia ora</a>
+            </div>
+
+            <div class="pricing-card featured fade-up">
+                <div class="featured-tag">Più popolare</div>
+                <div class="plan-label">Pro</div>
+                <div class="plan-price">€249</div>
+                <div class="plan-cycle">per video</div>
+                <div class="plan-sep"></div>
+                <ul class="plan-list">
+                    <li>1 video da 60 secondi</li>
+                    <li>Fino a 25 foto</li>
+                    <li>Tutti i formati social</li>
+                    <li>Consegna in 48 ore</li>
+                    <li>3 revisioni incluse</li>
+                    <li>Musica professionale</li>
+                    <li>Ottimizzato per Airbnb &amp; Booking</li>
+                </ul>
+                <a href="#contact" class="plan-btn plan-btn-gold">Inizia ora</a>
+            </div>
+
+            <div class="pricing-card fade-up">
+                <div class="plan-label">Premium</div>
+                <div class="plan-price">€399</div>
+                <div class="plan-cycle">per video</div>
+                <div class="plan-sep"></div>
+                <ul class="plan-list">
+                    <li>2 video (30s + 60s)</li>
+                    <li>Foto illimitate</li>
+                    <li>Tutti i formati social</li>
+                    <li>Consegna in 24 ore</li>
+                    <li>Revisioni illimitate</li>
+                    <li>Voice-over professionale</li>
+                    <li>Supporto prioritario WhatsApp</li>
+                    <li>Thumbnail personalizzata</li>
+                </ul>
+                <a href="#contact" class="plan-btn plan-btn-border">Inizia ora</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="tag">Contatti</div>
+        <h2 class="fade-up">Pronto ad aumentare<br>le prenotazioni?</h2>
+        <p class="subtitle fade-up">Scrivici oggi e ricevi una consulenza gratuita per il tuo immobile. Risposta garantita entro 24 ore.</p>
+
+        <form class="contact-form fade-up" onsubmit="sendForm(event)">
+            <div class="form-row">
+                <input class="form-input" id="f-nome"     type="text"  placeholder="Nome e cognome" required>
+                <input class="form-input" id="f-email"    type="email" placeholder="Indirizzo email" required>
+            </div>
+            <input  class="form-input" id="f-immobile" type="text"  placeholder="Tipo di immobile (es. Appartamento, Villa, B&B…)">
+            <textarea class="form-input" id="f-msg"     placeholder="Raccontaci del tuo immobile e cosa stai cercando…"></textarea>
+            <button type="submit" class="btn-send" id="sendBtn">Invia su WhatsApp →</button>
+        </form>
+
+        <p class="contact-alt">
+            Oppure chiamaci direttamente: <a href="tel:+393284177952">+39 328 417 7952</a>
+        </p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-logo">Stayframe</div>
+        <div class="footer-links">
+            <a href="#how">Come funziona</a>
+            <a href="#portfolio">Portfolio</a>
+            <a href="#pricing">Prezzi</a>
+        </div>
+        <div class="footer-copy">© 2026 Stayframe. Tutti i diritti riservati.</div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const nav = document.getElementById('nav');
+        const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 60);
+        window.addEventListener('scroll', onScroll, { passive: true });
+
+        // Fade-up on scroll
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.fade-up').forEach((el, i) => {
+            const parent = el.closest('.steps, .stats-bar, .portfolio-grid, .pricing-grid');
+            if (parent) {
+                const siblings = parent.querySelectorAll('.fade-up');
+                const idx = Array.from(siblings).indexOf(el);
+                el.style.transitionDelay = `${idx * 0.1}s`;
+            }
+            io.observe(el);
+        });
+
+        // Hero video load
+        const heroVideo = document.getElementById('heroVideo');
+        function loadHeroVideo(src) {
+            if (!src) return;
+            heroVideo.src = src;
+            heroVideo.style.display = 'block';
+            heroVideo.play().catch(() => {});
+        }
+
+        // Form submit → WhatsApp
+        function sendForm(e) {
+            e.preventDefault();
+            const nome      = document.getElementById('f-nome').value.trim();
+            const email     = document.getElementById('f-email').value.trim();
+            const immobile  = document.getElementById('f-immobile').value.trim();
+            const messaggio = document.getElementById('f-msg').value.trim();
+
+            const testo =
+`Ciao Stayframe! 👋
+
+*Nome:* ${nome}
+*Email:* ${email}
+*Immobile:* ${immobile || 'Non specificato'}
+*Messaggio:* ${messaggio || 'Nessun messaggio aggiunto'}
+
+Sono interessato a creare un video per il mio immobile.`;
+
+            const url = 'https://wa.me/393284177952?text=' + encodeURIComponent(testo);
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
